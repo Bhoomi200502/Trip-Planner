@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TripPlanner helps you discover destinations, build itineraries, manage budgets and prepare packing lists." />
+  <meta name="theme-color" content="#10251f" />
+  <title>TripPlanner — Plan better. Travel further.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="announcement">YOUR NEXT ADVENTURE STARTS HERE <span>✦</span> PLAN IT YOUR WAY</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="TripPlanner home"><span class="brand-mark">✈</span> trip<span>planner</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#discover">Discover</a><a href="#planner">My trip</a><a href="#budget">Budget</a>
+    </nav>
+    <button class="header-cta" id="startPlanning">Start planning <span>↗</span></button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow light">TRAVEL MORE. WORRY LESS.</p>
+        <h1>Make room for<br><em>the unexpected.</em></h1>
+        <p class="hero-intro">A little planning goes a long way. Find your next destination, shape your days and keep your travel budget in one happy place.</p>
+        <a class="primary-btn" href="#discover">Explore destinations <span>↗</span></a>
+        <div class="hero-proof"><div class="avatar-stack"><i>R</i><i>A</i><i>M</i><i>+</i></div><span><b>Your trip, your pace.</b><br>Simple tools for better journeys</span></div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1400&q=85" alt="Turquoise lake surrounded by mountains" />
+        <div class="floating-note"><span class="note-icon">✦</span><div><b>Collect moments</b><small>Not just destinations</small></div></div>
+        <div class="hero-stamp">GO<br>EXPLORE<br>↗</div>
+      </div>
+      <div class="hero-bottom"><span>01 / FIND YOUR PLACE</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="section discover-section" id="discover">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE WORLD IS WAITING</p><h2>Where to <em>next?</em></h2></div>
+        <p class="section-aside">From slow mornings by the sea to<br>big days in the mountains.</p>
+      </div>
+      <div class="search-row">
+        <label class="search-box"><span>⌕</span><input id="destinationSearch" type="search" placeholder="Search a destination or experience..." /></label>
+        <select id="regionFilter" aria-label="Filter destinations">
+          <option value="all">All experiences</option><option value="mountains">Mountains</option><option value="beach">Beach</option><option value="culture">Culture</option><option value="nature">Nature</option>
+        </select>
+      </div>
+      <div class="destination-grid" id="destinationGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="planner-section" id="planner">
+      <div class="section planner-inner">
+        <div class="section-heading">
+          <div><p class="eyebrow light">YOUR ADVENTURE, YOUR RULES</p><h2>Build your <em>itinerary.</em></h2></div>
+          <p class="section-aside light-text">Add places to visit, set your dates<br>and turn ideas into a real plan.</p>
+        </div>
+        <div class="planner-layout">
+          <form class="trip-form panel" id="tripForm">
+            <div class="panel-title"><span class="step">01</span><div><h3>Trip details</h3><p>Give your getaway a name.</p></div></div>
+            <label>Trip name<input id="tripName" type="text" maxlength="60" placeholder="e.g. Summer in the mountains" required /></label>
+            <div class="form-two">
+              <label>Start date<input id="startDate" type="date" required /></label>
+              <label>End date<input id="endDate" type="date" required /></label>
+            </div>
+            <label>Destination<input id="tripDestination" type="text" placeholder="e.g. Manali, Himachal Pradesh" /></label>
+            <label>Travellers<div class="traveller-control"><button type="button" id="travellerMinus" aria-label="Decrease travellers">−</button><strong id="travellerCount">2</strong><button type="button" id="travellerPlus" aria-label="Increase travellers">+</button><span>people</span></div></label>
+            <button class="dark-btn full" type="submit">Save trip details <span>↗</span></button>
+          </form>
+          <div class="itinerary-panel panel">
+            <div class="panel-title"><span class="step">02</span><div><h3>Day by day</h3><p>Your plans, all in one place.</p></div><span class="item-count" id="activityCount">0 plans</span></div>
+            <form class="activity-form" id="activityForm">
+              <input id="activityDay" type="number" min="1" value="1" aria-label="Day number" />
+              <input id="activityName" type="text" maxlength="80" placeholder="Add an activity or place..." required aria-label="Activity name" />
+              <input id="activityTime" type="time" value="10:00" aria-label="Activity time" />
+              <button type="submit" aria-label="Add activity">+</button>
+            </form>
+            <div class="activity-list" id="activityList"><div class="empty-state"><span>✦</span><b>Your itinerary is a blank page.</b><small>Add your first activity above.</small></div></div>
+            <div class="itinerary-actions"><button class="text-btn" id="exportTrip">↓ Export trip</button><button class="text-btn" id="printTrip">↗ Print itinerary</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section budget-section" id="budget">
+      <div class="section-heading">
+        <div><p class="eyebrow">KEEP THE NUMBERS EASY</p><h2>A budget that <em>makes sense.</em></h2></div>
+        <p class="section-aside">Know what you plan to spend<br>before you hit the road.</p>
+      </div>
+      <div class="budget-layout">
+        <div class="budget-card">
+          <div class="budget-top"><div><p class="eyebrow light">TOTAL TRIP BUDGET</p><h3 id="budgetTotal">₹ 25,000</h3></div><span class="budget-icon">₹</span></div>
+          <label class="budget-input-label">Set your budget (INR)<input id="budgetInput" type="number" min="0" step="500" value="25000" /></label>
+          <div class="budget-progress"><div id="budgetProgress"></div></div>
+          <div class="budget-legend"><span><i class="dot spent"></i> Planned <b id="plannedAmount">₹0</b></span><span><i class="dot left"></i> Remaining <b id="remainingAmount">₹25,000</b></span></div>
+        </div>
+        <div class="expense-card panel">
+          <div class="panel-title"><div><h3>Expense breakdown</h3><p>Add estimates for each category.</p></div></div>
+          <div class="expense-list" id="expenseList"></div>
+          <div class="expense-total"><span>Total planned expenses</span><strong id="expenseTotal">₹0</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="packing-section">
+      <div class="section packing-inner">
+        <div><p class="eyebrow light">DON'T LEAVE IT BEHIND</p><h2>Pack light.<br><em>Pack right.</em></h2><p class="packing-copy">A checklist for the things that make every trip smoother. Tick them off as you pack.</p><div class="packing-progress"><div id="packingProgress"></div></div><small id="packingStatus">0 of 8 packed</small></div>
+        <div class="packing-list" id="packingList"></div>
+      </div>
+    </section>
+
+    <section class="section final-cta">
+      <p class="eyebrow">THE BEST STORIES START SOMEWHERE</p>
+      <h2>Ready when<br><em>you are.</em></h2>
+      <a class="primary-btn" href="#planner">Plan your next trip <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#">✈ trip<span>planner</span></a><p>Made for curious minds and open roads.</p><span>© <span id="year"></span> TripPlanner · A JavaScript portfolio project</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
